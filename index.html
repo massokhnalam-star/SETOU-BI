@@ -758,4 +758,33 @@ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['<!DOCT
 "></iframe></div>
 <script>(()=>{const b=document.createElement('button');b.type='button';b.textContent='MOUKH MOUKH →';b.onclick=()=>location.hash='moukh';document.querySelector('#jaz>button').after(' ',b);
 const f=document.querySelector('#mkpage iframe');const route=()=>{const on=location.hash==='#moukh';document.body.classList.toggle('moukhpage',on);if(on&&!f.srcdoc)f.srcdoc=f.dataset.doc;scrollTo(0,0)};addEventListener('hashchange',route);route()})();</script>
+<script>
+document.addEventListener('click', async e => {
+  const btn = e.target.closest('button, input');
+  if (!btn || (btn.innerText || btn.value || '').trim() !== 'Envoyer la demande') return;
+  e.preventDefault(); e.stopImmediatePropagation();
+
+  let box = btn.parentElement;
+  while (box.parentElement && !box.querySelector('input[type=checkbox]')) box = box.parentElement;
+  const consent = box.querySelector('input[type=checkbox]');
+  if (!consent?.checked) return alert("Veuillez cocher la case d'engagement.");
+  const fields = [...box.querySelectorAll('input:not([type=checkbox]):not([type=button]):not([type=submit]), select, textarea')];
+  if (fields.some(f => !f.checkValidity())) return alert('Veuillez remplir les champs obligatoires.');
+
+  const data = { _subject: 'Demande de photos', Engagement: 'Accepté' };
+  fields.forEach((f, i) => data[f.labels?.[0]?.firstChild?.textContent.trim() || f.placeholder || 'Champ ' + (i + 1)] = f.value);
+
+  btn.disabled = true;
+  try {
+    const r = await fetch('https://formsubmit.co/ajax/atlantageorgiacollegepark@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(data)
+    });
+    if (String((await r.json()).success) !== 'true') throw 0;
+    alert('Votre demande a été envoyée.');
+  } catch { alert("L'envoi a échoué. Utilisez WhatsApp."); }
+  btn.disabled = false;
+}, true);
+</script>
 </body></html>
