@@ -169,10 +169,10 @@ body.album::before{background:url(217995bdeb.webp) 42% center/cover no-repeat}
 <h2 style="color:#ffd34d;margin:0 0 8px">Contactez-nous</h2>
 <p style="margin:0;font-size:1.35rem;color:#fff">Elhadji Dia</p>
 <p style="margin:0 0 12px;color:#9be7a5">Directeur général de Yessal Bamba TV</p>
-<p style="margin:0;color:#fff">Email : <a style="color:#8fd8ff" href="mailto:atlantageorgiacollegepark@gmail.com" id="c-mail">atlantageorgiacollegepark@gmail.com</a></p>
+<p style="margin:0;color:#fff">Email : <a style="color:#8fd8ff" href="mailto:massokhnalam@gmail.com" id="c-mail">massokhnalam@gmail.com</a></p>
 <p style="margin:0;color:#fff">Téléphone : <a style="color:#8fd8ff" href="tel:+221785372120" id="c-tel">+221 78 537 21 20</a></p>
 <p style="margin:0;color:#ffd34d">Adresse : <a style="color:#ffd34d" href="https://www.google.com/maps/search/?api=1&query=Touba%2C+S%C3%A9n%C3%A9gal" target="_blank" rel="noopener">Touba, Sénégal</a></p>
-<script>(()=>{if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))return;const o=(id,u)=>{const a=document.getElementById(id);a.href=u;a.target='_blank';a.rel='noopener'};o('c-mail','https://mail.google.com/mail/?view=cm&fs=1&to=atlantageorgiacollegepark@gmail.com');o('c-tel','https://wa.me/221785372120')})();</script>
+<script>(()=>{if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent))return;const o=(id,u)=>{const a=document.getElementById(id);a.href=u;a.target='_blank';a.rel='noopener'};o('c-mail','https://mail.google.com/mail/?view=cm&fs=1&to=massokhnalam@gmail.com');o('c-tel','https://wa.me/221785372120')})();</script>
 <div id="creer-site" style="max-width:560px;margin:16px auto;padding:14px;border:2px solid #ffd34d;border-radius:10px;color:#fff">
 <p style="margin:0 0 4px;color:#ffd34d;font-size:1.25rem">Vous voulez créer votre propre site ?</p>
 <p style="margin:0;color:#fff">Contactez-moi ou écrivez-moi sur Gmail : voir mes coordonnées ci-dessus.</p></div>
@@ -195,7 +195,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const champs=[...new Fo
 if(e.submitter&&e.submitter.value==='wa'){const t=sujet+'\n\n'+champs.map(([k,v])=>k+' : '+(v||'-')).join('\n')+'\n\n'+engagement;etat.textContent='WhatsApp va s’ouvrir : appuyez sur le bouton d’envoi dans WhatsApp.';window.open('https://wa.me/221785372120?text='+encodeURIComponent(t),'_blank','noopener');return}
 const data=Object.fromEntries(champs.map(([k,v])=>[k,v||'-']));data.Engagement=engagement;data._subject=sujet;data._template='table';if(f.elements['Email'].value)data._replyto=f.elements['Email'].value;
 bouton.disabled=true;etat.textContent='Envoi en cours…';
-try{const r=await fetch('https://formsubmit.co/ajax/atlantageorgiacollegepark@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok||String(j.success)!=='true')throw new Error(j.message);f.reset();etat.textContent='Votre demande a été envoyée. Merci.'}
+try{const r=await fetch('https://formsubmit.co/ajax/massokhnalam@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json();if(!r.ok||String(j.success)!=='true')throw new Error(j.message);f.reset();etat.textContent='Votre demande a été envoyée. Merci.'}
 catch(err){etat.textContent='La demande n’est pas partie. Réessayez ou utilisez le bouton WhatsApp.'}
 finally{bouton.disabled=false}})})();</script>
 </footer>
