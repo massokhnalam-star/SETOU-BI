@@ -789,4 +789,13 @@ document.addEventListener('click', async e => {
 </script>
 <script data-goatcounter="https://yessalbamba.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
+<p>Visitors: <span id="stats">...</span></p>
+<script>
+  var r = new XMLHttpRequest();
+  r.addEventListener('load', function() {
+    document.querySelector('#stats').innerText = JSON.parse(this.responseText).count;
+  });
+  r.open('GET', 'https://yessalbamba.goatcounter.com/counter/TOTAL.json');
+  r.send();
+</script>
 </body></html>
